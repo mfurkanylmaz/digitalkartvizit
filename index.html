@@ -6,6 +6,7 @@
   <title>Mevlüt Furkan Yılmaz | Dijital Kartvizit</title>
   <meta name="description" content="Ekonomi öğrencisi Mevlüt Furkan Yılmaz'ın finans, risk ve veri odaklı dijital kartviziti.">
   <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
 </head>
 <body>
   <a class="atla" href="#icerik">İçeriğe atla</a>
@@ -13,14 +14,18 @@
   <header class="ust">
     <div class="kapsayici ust-ic">
       <span class="logo" aria-hidden="true">MFY</span>
-      <nav aria-label="Ana menü">
-        <ul class="menu">
-          <li><a href="#hakkimda">Hakkımda</a></li>
-          <li><a href="#deneyim">Deneyim</a></li>
-          <li><a href="#projeler">Projeler</a></li>
-          <li><a href="#iletisim">İletişim</a></li>
-        </ul>
-      </nav>
+      <div class="ust-sag">
+        <nav aria-label="Ana menü">
+          <ul class="menu">
+            <li><a href="#hakkimda">Hakkımda</a></li>
+            <li><a href="#deneyim">Deneyim</a></li>
+            <li><a href="#projeler">Projeler</a></li>
+            <li><a href="#terim">Finans Terimi</a></li>
+            <li><a href="#iletisim">İletişim</a></li>
+          </ul>
+        </nav>
+        <button type="button" id="tema-dugmesi" class="tema-dugme" aria-pressed="false">Karanlık mod</button>
+      </div>
     </div>
   </header>
 
@@ -105,24 +110,56 @@
       </div>
     </section>
 
-    <section id="iletisim" class="bolum bolum-acik" aria-labelledby="iletisim-baslik">
+    <section id="terim" class="bolum bolum-acik" aria-labelledby="terim-baslik">
+      <div class="kapsayici">
+        <h2 id="terim-baslik">Günün Finans Terimi</h2>
+        <div class="terim-kutu">
+          <p class="terim-ad" id="terim-ad">Sharpe Oranı</p>
+          <p id="terim-tanim">Bir yatırımın risksiz getirinin üzerindeki getirisinin, oynaklığına (standart sapmasına) bölünmesiyle bulunur; birim risk başına kazancı gösterir.</p>
+          <button type="button" id="terim-dugmesi" class="dugme">Yeni terim göster</button>
+          <p class="terim-sayac" id="terim-sayac" aria-live="polite">Bu ziyarette 1 / 7 terim öğrendiniz.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="iletisim" class="bolum" aria-labelledby="iletisim-baslik">
       <div class="kapsayici">
         <h2 id="iletisim-baslik">İletişim</h2>
         <p>Staj, proje ya da kulüp etkinlikleri için mesaj bırakabilirsiniz.</p>
-        <form class="form" action="#" method="post">
+        <form class="form" id="iletisim-formu" action="#" method="post" novalidate>
           <div class="alan">
             <label for="ad">Adınız</label>
-            <input type="text" id="ad" name="ad" autocomplete="name" required>
+            <input type="text" id="ad" name="ad" autocomplete="name" maxlength="60" required aria-describedby="ad-hata">
+            <p class="hata" id="ad-hata"></p>
           </div>
           <div class="alan">
             <label for="eposta">E-posta adresiniz</label>
-            <input type="email" id="eposta" name="eposta" autocomplete="email" required>
+            <input type="email" id="eposta" name="eposta" autocomplete="email" maxlength="100" required aria-describedby="eposta-hata">
+            <p class="hata" id="eposta-hata"></p>
           </div>
           <div class="alan">
             <label for="mesaj">Mesajınız</label>
-            <textarea id="mesaj" name="mesaj" rows="5" required></textarea>
+            <textarea id="mesaj" name="mesaj" rows="5" maxlength="1000" required aria-describedby="mesaj-hata"></textarea>
+            <p class="hata" id="mesaj-hata"></p>
           </div>
+
+          <div class="aydinlatma" id="aydinlatma-metni">
+            <p><strong>Kişisel verilerin işlenmesi hakkında kısa bilgilendirme</strong></p>
+            <p>Bu formda yalnızca size yanıt verebilmek için gereken adınızı, e-posta adresinizi ve mesajınızı istiyorum. Bu bilgiler yalnızca mesajınıza yanıt vermek için kullanılır, üçüncü kişilerle paylaşılmaz ve yanıt verildikten sonra silinir. 6698 sayılı KVKK kapsamındaki haklarınızı kullanmak için bu form üzerinden bana yazabilirsiniz.</p>
+            <p><em>Not: Bu sayfa bir ders ödevidir; form verileri hiçbir sunucuya gönderilmez ve tarayıcıda saklanmaz.</em></p>
+          </div>
+          <div class="alan onay">
+            <input type="checkbox" id="onay" name="onay" required aria-describedby="onay-hata aydinlatma-metni">
+            <label for="onay">Aydınlatma metnini okudum.</label>
+          </div>
+          <p class="hata" id="onay-hata"></p>
+
           <button type="submit" class="dugme">Mesajı gönder</button>
+          <p class="durum" id="form-durum" role="status" aria-live="polite"></p>
+          <div id="onizleme-kutu" hidden>
+            <p><strong>Gönderdiğiniz mesajın önizlemesi:</strong></p>
+            <p class="onizleme" id="onizleme"></p>
+          </div>
         </form>
       </div>
     </section>
